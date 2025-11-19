@@ -40,9 +40,9 @@ const submit = () => {
         <InputError class="mt-2" :message="form.errors.password" />
       </div>
 
-      <div class="mt-4 flex justify-end">
+      <div class="flex justify-end mt-4">
         <PrimaryButton
-          class="ms-4"
+          class="ml-4"
           :class="{ 'opacity-25': form.processing }"
           :disabled="form.processing"
         >

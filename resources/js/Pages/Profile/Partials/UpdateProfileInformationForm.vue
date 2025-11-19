@@ -65,13 +65,13 @@ const form = useForm({
       </div>
 
       <div v-if="mustVerifyEmail && user.email_verified_at === null">
-        <p class="mt-2 text-sm text-gray-800">
+        <p class="text-sm mt-2 text-gray-800">
           Your email address is unverified.
           <Link
             :href="route('verification.send')"
             method="post"
             as="button"
-            class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
           >
             Click here to re-send the verification email.
           </Link>
@@ -79,7 +79,7 @@ const form = useForm({
 
         <div
           v-show="status === 'verification-link-sent'"
-          class="mt-2 text-sm font-medium text-green-600"
+          class="mt-2 font-medium text-sm text-green-600"
         >
           A new verification link has been sent to your email address.
         </div>
@@ -89,10 +89,9 @@ const form = useForm({
         <PrimaryButton :disabled="form.processing">Save</PrimaryButton>
 
         <Transition
-          enter-active-class="transition ease-in-out"
           enter-from-class="opacity-0"
-          leave-active-class="transition ease-in-out"
           leave-to-class="opacity-0"
+          class="transition ease-in-out"
         >
           <p v-if="form.recentlySuccessful" class="text-sm text-gray-600">Saved.</p>
         </Transition>
